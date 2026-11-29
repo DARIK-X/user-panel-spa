@@ -1,29 +1,13 @@
 <script setup>
- import HeaderComponent from './components/HeaderComponent.vue'
+import NavbarComponent from './components/NavbarComponent.vue'
 </script>
 
 <template>
-  <div class="wrapper">
-      <header-component></header-component>
-      <div class="container">
-        <RouterView></RouterView>
-      </div>
-</div>
+  <div class="min-h-screen w-full bg-gray-50 text-gray-900
+   transition-colors duration-300 dark:bg-gray-950 dark:text-gray-100">
+    <NavbarComponent />
+    <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <RouterView />
+    </main>
+  </div>
 </template>
-
-<style scoped>
-
-.wrapper{
-  width: 100%;
-  height: 100vh;
-}
-
-.container{
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: max(20px) max(40px);
-
-  min-height: 80%;
-}
-
-</style>
