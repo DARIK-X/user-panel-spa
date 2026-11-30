@@ -1,23 +1,28 @@
 name: Docker Image CI
 
 on:
-    push:
-        branches: ['main']
-    pull_request:
-        branches: ['main']
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-        steps:
-            - uses: actions/checkout@v3
-            - name: Build the Docker image
-              run: docker build . --file Dockerfile --tag git.wsk.com/${{ github.repository }}
-            - name: docker login
-              env:
-                  USER: ${{ secrets.USER }}
-                  PASS: ${{ secrets.PASS }}
-              run: docker login -u $USER -p $PASS git.wsk.com
-            - name: push to docker hub
-              run: docker push git.wsk.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build the Docker image
+        run: docker build . --file Dockerfile --tag git.wsk.com/darik-x/user-panel-spa:latest
+
+      - name: Docker login
+        if: github.event_name == 'push'
+        env:
+          USER: ${{ secrets.USER }}
+          PASS: ${{ secrets.PASS }}
+        run: echo "$PASS" | docker login -u "$USER" --password-stdin git.wsk.com
+
+      - name: Push the Docker image
+        if: github.event_name == 'push'
+        run: docker push git.wsk.com/darik-x/user-panel-spa:latest
