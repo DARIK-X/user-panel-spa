@@ -6,34 +6,34 @@ const routes = [
     {
         path: '/',
         name: 'home',
-        component: import("../views/HomeView.vue"),
+        component: ()=> import("../views/HomeView.vue"),
     },
     {
         path: '/login',
         name: 'login',
-        component: import("../views/LoginView.vue"),
+        component: ()=> import("../views/LoginView.vue"),
         meta: {guest: true},
     },
     {
         path: '/register',
         name: 'register',
-        component: import("../views/RegisterView.vue"),
+        component: ()=> import("../views/RegisterView.vue"),
         meta: {guest: true},
     },{
         path: '/profile',
         name: 'profile',
-        component: import("../views/ProfileView.vue"),
+        component: ()=> import("../views/ProfileView.vue"),
         meta: {isAuth: true},
     },{
         path: '/adverts/:id',
         name: 'advert detail page',
-        component: import("../views/AdvertDetail.vue") ,
+        component: ()=> import("../views/AdvertDetail.vue") ,
         meta: {isAuth: true},
     },
     {
         path: '/user/adverts',
         name: 'user detail page',
-        component: import("../views/MyAdvertView.vue"),
+        component: ()=> import("../views/MyAdvertView.vue"),
         meta: {isAuth: true},
     }
 ]
