@@ -1,13 +1,13 @@
 <script setup>
 
  defineProps({
-   id: Number,
-   title: String,
-   price: Number,
-   created_at: String,
-   user_id: Object,
-   category_id: Object,
-   text: String
+   id: {type: Number, required: true},
+   title: {type: String, required: true},
+   price: {type: Number, required: true},
+   created_at: {type: Date, required: true},
+   user_id: {type: Object, required: true},
+   category_id: {type: Object, required: false, default: null},
+   text: {type: String, required: true},
   })
 
 </script>
